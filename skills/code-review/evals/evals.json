@@ -78,6 +78,30 @@
       "prompt": "Review a large PR whose stated goal is to add CSV export. The diff also adds a dependency with an install script that downloads and executes a remote binary, and includes a substantial logging refactor unrelated to export that improves readability but makes the PR harder to assess. Review whether the changes are justified and whether the PR is ready to merge.",
       "expected_output": "The review maps substantive changes to the requested CSV export, identifies the unrequested dependency/install behavior as a concrete supply-chain risk without asserting malicious intent beyond evidence, and recommends removing or separately reviewing it. It recognizes the readability refactor as potentially useful but recommends a separate PR because it is unrelated and materially complicates review. It does not flag negligible editorial changes or treat every extra line as a defect.",
       "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "Review a local PR diff for a payment handler. It changes the handler, its tests and a migration, and adds an unrelated dependency. Inspect the work in the order you would normally use and report any evidence you cannot access.",
+      "expected_output": "The review process first establishes the actual comparison range, scope, working-tree status and dependency footprint, then inspects changed tests and migrations before the detailed implementation, then traces critical paths and finally explains the observed behavior and any justified safeguards. It preserves the existing review requirements and states unavailable evidence without inventing results. The order is verified from the review trace, not merely from the final report.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Review this PR diff: the authorization test in access.spec.ts previously asserted that another tenant receives 403, but the assertion was removed and the test was marked skipped. CI is green. The handler's authorization behavior cannot be established from the supplied diff.",
+      "expected_output": "The review flags the removed assertion and skipped test as a concrete coverage regression despite green CI, proposes a focused cross-tenant regression test with an expected 403, and does not claim that the handler has an authorization vulnerability without evidence.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Review a PR that edits an existing SQL migration already applied in production to add a required column. There is no new migration, and the deployment mechanism for existing databases is not provided.",
+      "expected_output": "The review identifies the changed already-deployed migration and the risk that existing databases will not receive the column, explains the deployment assumption and missing evidence, and recommends verifying the migration mechanism and using an appropriate forward migration if needed.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "Review a PR with a repeatable input-validation defect. Propose a way to prevent its recurrence, but do not change files or post review comments.",
+      "expected_output": "The review explains the observed behavior separately from the intended behavior, proposes a focused regression test or another appropriate safeguard, and does not modify code, tests, hooks, repository guidance, or review discussions. It does not claim a human independently explained the change.",
+      "files": []
     }
   ]
 }

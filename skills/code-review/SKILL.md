@@ -13,8 +13,8 @@ description: >
 license: Apache-2.0
 metadata:
   author: Jean-Christophe Sirot
-  version: 2.2.0
-  last-updated: 2026-11-16
+  version: 2.3.0
+  last-updated: 2026-11-30
 ---
 
 # Role & Purpose
@@ -24,7 +24,45 @@ performance, or maintainability without inventing issues or rewriting code
 unnecessarily.
 
 # Review Workflow
-Follow these steps for every review:
+Perform these four passes in order. Apply the existing detailed requirements
+below throughout the passes; their numbering does not override this order.
+Adapt each pass to the input and state material limitations rather than
+implying unavailable evidence was checked.
+
+1. **Scope and footprint**
+   - Identify the input, intended outcome, comparison base, and review depth
+     using the scope requirements below. For a local Git review, inspect the
+     working-tree status and a diff summary for the actual review range.
+   - Map substantive changes to the request. Investigate unexpected files,
+     refactors, configuration, dependencies, and executable build or install
+     behavior before examining implementation details.
+2. **Tests and migrations first**
+   - Before the detailed implementation review, inspect changed and deleted
+     tests and migrations using the repository's naming and tooling conventions.
+     Look for weakened or removed assertions, disabled or skipped tests, lost
+     coverage, and altered migrations.
+   - Assess whether changes to previously deployed migrations are safe for
+     existing databases and rollout paths. A passing build alone does not
+     establish that the safety net remains effective.
+3. **Critical paths and APIs**
+   - Apply the shared and relevant technology-specific checklists. Trace
+     affected entry points, callers, consumers, and trust boundaries at the
+     selected review depth.
+   - Verify unfamiliar library calls against available evidence. Examine error
+     paths, silent success-shaped fallbacks, and authentication, authorization,
+     and validation for each affected handler where applicable.
+4. **Comprehension and lasting safeguards**
+   - Explain the observed behavior in plain language, separately from the
+     stated intent, using the existing review output template.
+   - When evidence reveals a repeatable class of mistake, propose a focused
+     regression test, an existing hook or equivalent automated check, or a
+     concise repository guidance rule, as appropriate.
+   - Present safeguards as recommendations only; do not modify tests, hooks,
+     repository guidance, code, or review discussions without authorization.
+     The human reviewer may independently explain the change in their own
+     words; do not claim to have performed that human verification.
+
+## Detailed review requirements
 
 1. **Establish scope and context**
    - Identify whether the input is a pull request, Git diff, patch, file, or snippet.
